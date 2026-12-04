@@ -31,7 +31,7 @@ jobs:
 
       - name: Rodar testes automatizados (Rust Core)
         working-directory: src-tauri
-        run: cargo test --target x86_64-pc-windows-msvc --verbose
+        run: cargo test --test integration_tests --release --target x86_64-pc-windows-msvc
 
       - name: Compilar VOX Desktop + Instalador NSIS (x64, CRT Estático)
         run: npm run tauri build -- --target x86_64-pc-windows-msvc
