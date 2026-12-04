@@ -1,0 +1,44 @@
+name: Build & Release VOX (Windows x64)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rodar testes automatizados (VOX Core)
+        working-directory: core
+        run: cargo test --verbose
+
+      - name: Compilar vox-core.exe (Release x64)
+        working-directory: core
+        run: cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Validar Extensão Raycast (TypeScript)
+        working-directory: raycast-extension
+        run: |
+          npm install
+          npx tsc --noEmit
+
+      - name: Empacotar Instalador Windows (Inno Setup)
+        run: |
+          choco install innosetup -y
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/vox-setup.iss
+
+      - name: Publicar Artefatos (vox-core.exe + Instalador)
+        uses: actions/upload-artifact@v4
+        with:
+          name: VOX-Windows-x64
+          path: |
+            core/target/x86_64-pc-windows-msvc/release/vox-core.exe
+            installer/Output/VOX-Setup-x64.exe
+            installer/setup-vox.ps1
