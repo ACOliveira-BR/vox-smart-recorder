@@ -1,0 +1,44 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "vox",
+  "title": "VOX — Smart Recorder & Transcription",
+  "description": "Gravação, transcrição local (whisper.cpp) e pós-processamento com prompts personalizados.",
+  "icon": "command-icon.png",
+  "author": "antonio-oliveira",
+  "categories": ["Productivity", "Media"],
+  "license": "MIT",
+  "commands": [
+    { "name": "open", "title": "VOX — Open", "description": "Lista gravações recentes e ações rápidas", "mode": "view" },
+    { "name": "import", "title": "VOX — Import Audio", "description": "Importar arquivo de áudio local", "mode": "view" },
+    { "name": "connect", "title": "VOX — Connect Recorder", "description": "Descobrir gravadores Bluetooth/USB e transferir áudios", "mode": "view" },
+    { "name": "transcribe", "title": "VOX — Transcribe", "description": "Transcrever gravação localmente", "mode": "view" },
+    { "name": "record", "title": "VOX — Record", "description": "Gravar áudio pelo microfone", "mode": "view" },
+    { "name": "search", "title": "VOX — Search", "description": "Pesquisar gravações e transcrições", "mode": "view" },
+    { "name": "prompts", "title": "VOX — Prompts", "description": "Gerenciar prompts personalizados", "mode": "view" },
+    { "name": "settings", "title": "VOX — Settings", "description": "Configurar chaves de API e provedores", "mode": "view" }
+  ],
+  "preferences": [
+    {
+      "name": "voxCorePath",
+      "type": "textfield",
+      "required": false,
+      "title": "Caminho do executável vox-core",
+      "description": "Ex: C:\\Users\\SeuUsuario\\AppData\\Local\\VOX\\bin\\vox-core.exe"
+    },
+    {
+      "name": "voxHome",
+      "type": "directory",
+      "required": false,
+      "title": "Pasta de armazenamento VOX",
+      "description": "Padrão: Documentos/VOX"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.85.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.6.0"
+  }
+}
