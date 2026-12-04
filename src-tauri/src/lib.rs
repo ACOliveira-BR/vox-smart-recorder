@@ -140,12 +140,11 @@ async fn transcribe_local(
 
     let model_name = model.unwrap_or_else(|| "small".to_string());
     let lang = language.unwrap_or_else(|| "pt".to_string());
+    let lang_for_db = lang.clone();
     let model_path = st.cfg.models_dir.join(format!("ggml-{}.bin", model_name));
     let out_dir = st.cfg.transcriptions_dir.clone();
     let base_name = format!("{}_{}", Local::now().format("%Y-%m-%d_%H-%M"), title.replace(' ', "-"));
-    let model_name = model.unwrap_or_else(|| "small".to_string());
-    let lang = language.unwrap_or_else(|| "pt".to_string());
-    let lang_for_db = lang.clone();
+
     let result = tokio::task::spawn_blocking(move || {
         transcription::run_whisper_cpp(&PathBuf::from(&audio_path), &model_path, &lang, &out_dir, &base_name)
     })
@@ -164,7 +163,7 @@ async fn transcribe_local(
                 tr_id,
                 recording_id,
                 model_name,
-                language.unwrap_or_else(|| "pt".to_string()),
+                lang_for_db,
                 result.text_plain,
                 result.json_path.to_string_lossy().to_string(),
                 result.md_path.to_string_lossy().to_string(),
