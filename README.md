@@ -1,33 +1,26 @@
-# VOX — Smart Recorder & Transcription
+# VOX — Smart Recorder & Transcription (Desktop Standalone)
 
-Aplicativo minimalista de gravação, gerenciamento e transcrição de áudio integrado ao **Raycast**, com processamento **100% local por padrão** (`whisper.cpp`), suporte opcional a APIs externas com chave própria e prompts personalizáveis.
+Aplicativo desktop completo e independente para **Windows 64-bit** (com arquitetura compatível com macOS), com interface minimalista inspirada no estilo **Raycast** (paleta de comandos, navegação por teclado, cantos arredondados e zero distrações).
 
-## 1. Instalação (Windows 64-bit)
+- **100% local por padrão** (`whisper.cpp` offline, SQLite + FTS5).
+- **Sem assinatura mensal** e **sem dependência do Raycast instalado**.
+- **Provedores online opcionais** (Google Gemini, Groq e OpenAI) com chaves protegidas no **Windows Credential Manager**.
+- **Prompts personalizáveis** para gerar atas, resumos executivos, planos de ação e relatórios.
+- **Exportação nativa** em `MD`, `TXT`, `DOCX`, `PDF`, `JSON`, `SRT` e `VTT`.
+- **Conectividade de dispositivos** via USB Mass Storage (transferência direta sem duplicatas) e scanner Bluetooth LE.
 
-1. Baixe `VOX-Setup-x64.exe` na aba **Actions / Releases** do repositório.
-2. Execute o instalador (não exige privilégios de administrador).
-3. Ao final, confirme o download do modelo local **Whisper Small** (~466 MB) no assistente.
-4. Certifique-se de ter `ffmpeg.exe` e `whisper-cli.exe` disponíveis no `PATH` ou na pasta `%LOCALAPPDATA%\VOX\bin`.
-5. No **Raycast**, importe a pasta `raycast-extension/` (`npm install && npm run dev`).
+## Instalação (Windows 64-bit)
 
-## 2. Fluxo Rápido de Uso
+1. Acesse a aba **Releases** do repositório e baixe:
+   - `VOX_0.1.0_x64-setup.exe` (instalador por usuário — não exige administrador), ou
+   - `vox.exe` (executável portátil).
+2. Execute o `VOX`. Ele abrirá diretamente com sua interface gráfica própria (sem janela preta de terminal).
+3. Para transcrição local offline, coloque `ffmpeg.exe` e `whisper-cli.exe` no `PATH` (ou na pasta `Documentos\VOX\bin`) e baixe o modelo `ggml-small.bin` em `Documentos\VOX\Models\` (pode usar o script `installer/setup-vox.ps1`).
 
-1. **Importar ou Gravar:**
-   - `VOX — Import Audio`: selecione arquivos (`MP3`, `WAV`, `M4A`, `AAC`, `FLAC`, `OGG`, `OPUS`). O arquivo original é sempre preservado em `Documentos\VOX\Audio\`.
-   - `VOX — Record`: inicia e encerra gravação direta pelo microfone.
-   - `VOX — Connect Recorder`: detecta gravadores USB (transferência direta sem duplicatas) e dispositivos Bluetooth LE.
-2. **Transcrever Localmente:**
-   - Abra `VOX — Open`, selecione a gravação e pressione **Enter** (`Transcrever (Local)`).
-   - A transcrição ocorre offline via `whisper.cpp` (idioma padrão `pt`), gerando `.json` (com timestamps) e `.md`.
-3. **Aplicar Prompts e Exportar:**
-   - `VOX — Prompts`: visualize ou edite os 10 modelos prontos (Ata de reunião, Resumo executivo, Plano de ação, etc.).
-   - `VOX — Settings`: opcionalmente salve sua chave do **Google Gemini**, **Groq** ou **OpenAI** no Windows Credential Manager para pós-processamento ou transcrição online.
-   - Em `VOX — Open`, use o Action Panel para exportar em `MD`, `TXT`, `DOCX`, `PDF`, `JSON`, `SRT` ou `VTT`.
-4. **Pesquisar:**
-   - `VOX — Search`: busca instantânea (SQLite FTS5) em todas as transcrições.
+## Atalhos de Teclado
 
-## 3. Privacidade e Desempenho
-
-- O `vox-core.exe` inicia sob demanda e encerra automaticamente após 10 minutos ocioso (0% de CPU/RAM em repouso).
-- API restrita a `127.0.0.1:48215` com Bearer Token de sessão local.
-- Nenhum áudio é enviado a servidores externos sem ação explícita do usuário.
+- `Ctrl + 1..6`: alternar rapidamente entre Gravações, Gravar, Dispositivos, Prompts, Busca e Configurações.
+- `↑` / `↓`: navegar na lista.
+- `Enter`: executar ação principal (transcrever / abrir).
+- `Ctrl + I`: importar arquivo de áudio.
+- `Ctrl + K`: focar na barra de busca / filtro.
