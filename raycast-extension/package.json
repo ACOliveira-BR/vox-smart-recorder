@@ -37,8 +37,11 @@
     "@raycast/api": "^1.85.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "@types/react": "^18.3.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
     "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "@types/react": "^19.0.0"
   }
 }
